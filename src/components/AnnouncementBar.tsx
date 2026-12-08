@@ -92,7 +92,7 @@ export const AnnouncementBar = memo(() => {
                                 className="announcement-text"
                                 aria-hidden={copy === 1 ? true : undefined}
                             >
-                                We are pleased to inform you that patient consultations have resumed from today onwards. However, renovation work at our clinic is still ongoing and is expected to take a few more days. We kindly request all patients to call{" "}
+                                Dr. Karuna's Skin Hair & Laser Centre will remain closed today, December 8, 2026, due to ongoing renovation work. As the renovation timeline is not yet confirmed, we will share an update as soon as we know when the clinic will reopen. We kindly request all patients to call{" "}
                                 <a
                                     href="tel:+9779811316273"
                                     className="announcement-link"
@@ -101,7 +101,7 @@ export const AnnouncementBar = memo(() => {
                                 >
                                     9811316273
                                 </a>{" "}
-                                before visiting to confirm availability. We apologize for any inconvenience and sincerely appreciate your patience and understanding.
+                                before visiting to confirm the clinic's availability. We sincerely apologize for the inconvenience and appreciate your patience and understanding.
                             </p>
                         ))}
                     </div>
