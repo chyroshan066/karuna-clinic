@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import localFont from "next/font/local";
+import { GoogleAnalytics } from '@next/third-parties/google'
 import IonicScripts from "@/utils/IonicScripts";
 import AnalyticsWrapper from "@/utils/AnalyticsWrapper";
 import { Header } from "@/components/Header";
@@ -235,6 +236,9 @@ export default function RootLayout({
         <BackToTop />
         <IonicScripts />
         <AnalyticsWrapper />
+        <GoogleAnalytics
+          gaId={process.env.NEXT_PUBLIC_GA_ID!}
+        />
       </body>
     </html>
   );
