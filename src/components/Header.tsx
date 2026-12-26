@@ -38,7 +38,16 @@ export const Header = memo(() => {
     }, []);
 
     return <>
-        <AnnouncementBar />
+        <AnnouncementBar 
+        header="Notice" 
+        notice="We are pleased to inform you that the renovation work at Dr. Karuna's Skin Hair & Laser Centre has been completed, and the clinic is now fully open. Patients can visit us for consultations and services as usual." 
+        />
+
+        <AnnouncementBar 
+        header="Special Announcement"
+        notice="We are running a Hair Transplant Offer Week from December 27, 2026, to January 2, 2027. Patients interested in hair transplant procedures are welcome to contact us for details about the special offer." 
+        />
+        
         <header className={`header ${isHeaderActive ? 'active' : ''}`}>
             <div className="header-top">
                 <div className="custom-container">

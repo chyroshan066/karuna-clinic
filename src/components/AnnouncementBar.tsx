@@ -3,6 +3,11 @@
 import { memo, useEffect, useRef, useState } from "react";
 import { IonIcon } from "./utility/IonIcon";
 
+interface AnnouncementProps {
+    header: string;
+    notice: string;
+}
+
 const STORAGE_KEY = "karuna-absence-notice-dismissed";
 
 /**
@@ -13,7 +18,10 @@ const STORAGE_KEY = "karuna-absence-notice-dismissed";
 const NOTICE_END_DATE: string | null = null;
 // const NOTICE_END_DATE: string | null = "2026-10-07T23:59:59+05:45";
 
-export const AnnouncementBar = memo(() => {
+export const AnnouncementBar = memo(({ 
+    header, 
+    notice 
+} : AnnouncementProps) => {
     // Visible by default so there is no layout shift on first paint;
     // hidden in the effect below if the visitor already dismissed it.
     const [isVisible, setIsVisible] = useState(true);
@@ -79,7 +87,7 @@ export const AnnouncementBar = memo(() => {
                 />
 
                 {/* Fixed label – never moves */}
-                <strong className="announcement-label">Notice:</strong>
+                <strong className="announcement-label">{header}:</strong>
 
                 {/* Scrolling message. The text is rendered twice so the loop is
                     seamless (the track slides by exactly one copy's width).
@@ -92,7 +100,8 @@ export const AnnouncementBar = memo(() => {
                                 className="announcement-text"
                                 aria-hidden={copy === 1 ? true : undefined}
                             >
-                                Dr. Karuna's Skin Hair & Laser Centre will remain closed today, December 8, 2026, due to ongoing renovation work. As the renovation timeline is not yet confirmed, we will share an update as soon as we know when the clinic will reopen. We kindly request all patients to call{" "}
+                                {/* We are pleased to inform you that the renovation work at Dr. Karuna's Skin Hair & Laser Centre has been completed, and the clinic is now fully open. Patients can visit us for consultations and services as usual. */}
+                                {notice}
                                 <a
                                     href="tel:+9779811316273"
                                     className="announcement-link"
@@ -101,7 +110,7 @@ export const AnnouncementBar = memo(() => {
                                 >
                                     9811316273
                                 </a>{" "}
-                                before visiting to confirm the clinic's availability. We sincerely apologize for the inconvenience and appreciate your patience and understanding.
+                                {/* before visiting to confirm the clinic's availability. We sincerely apologize for the inconvenience and appreciate your patience and understanding. */}
                             </p>
                         ))}
                     </div>
